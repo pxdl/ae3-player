@@ -1,0 +1,30 @@
+.exports {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-control);
+    align-items: center;
+}
+
+.menu {
+    display: grid;
+    min-width: min(220px, calc(100vw - 32px));
+    gap: 4px;
+    padding: 6px;
+}
+
+.menu button {
+    justify-content: flex-start;
+    min-height: 36px;
+    text-align: start;
+}
+
+@media (max-width: 600px) {
+    .exports {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .exports > * {
+        width: 100%;
+    }
+}

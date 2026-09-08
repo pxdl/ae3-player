@@ -5,11 +5,11 @@ import {
     exportMovieMkv,
     exportMovieMp4,
     MovieExportWorkerError,
-} from "../src/movie-export-client.ts";
+} from "../src/core/movies/movie-export-client.ts";
 import type {
     MovieMp4ExportWorkerRequest,
     MovieMp4ExportWorkerResponse,
-} from "../src/movie-export-protocol.ts";
+} from "../src/core/movies/movie-export-protocol.ts";
 
 class FakeWorker {
     static instances: FakeWorker[] = [];

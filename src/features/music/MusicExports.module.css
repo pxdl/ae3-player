@@ -1,0 +1,59 @@
+.exports {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-control);
+    padding: var(--space-section);
+    padding-block-start: 0;
+}
+
+.exports > button,
+.exports :global(button[data-popover-target]) {
+    min-block-size: var(--size-control, 40px);
+    padding: 5px 10px;
+    color: var(--color-accent);
+    background: var(--color-raised);
+    white-space: nowrap;
+}
+
+.menu {
+    display: flex;
+    min-inline-size: 220px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+}
+
+.menuButton {
+    inline-size: 100%;
+    justify-content: flex-start;
+    border: 0;
+    padding: 7px 8px;
+    text-align: start;
+}
+
+.loopRow {
+    display: flex;
+    gap: 4px;
+}
+
+.loopRow .menuButton {
+    flex: 1;
+}
+
+.step {
+    min-inline-size: 32px;
+    border: 0;
+    color: var(--color-accent);
+}
+
+@media (max-width: 600px) {
+    .exports {
+        padding-inline: 10px;
+    }
+
+    .exports > button,
+    .exports :global(button[data-popover-target]) {
+        min-block-size: 44px;
+    }
+}

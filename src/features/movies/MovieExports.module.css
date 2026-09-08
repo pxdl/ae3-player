@@ -1,0 +1,114 @@
+.exports {
+    min-width: 0;
+    padding: var(--space-section);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.header {
+    display: flex;
+    min-width: 0;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-section);
+    margin-block-end: var(--space-control);
+}
+
+.kicker {
+    margin: 0 0 4px;
+    color: var(--color-muted);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.header h2 {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 15px;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.captionOption {
+    display: flex;
+    min-height: var(--size-control);
+    align-items: center;
+    gap: var(--space-control);
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+.captionOption input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-accent);
+}
+
+.captionHint {
+    margin: 0 0 var(--space-control);
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-control);
+}
+
+.option {
+    display: grid;
+    min-width: 0;
+    min-height: 64px;
+    justify-items: start;
+    gap: 5px;
+    padding: 10px;
+    text-align: start;
+}
+
+.option strong,
+.option span {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.option strong {
+    color: inherit;
+    font-size: 13px;
+}
+
+.option span {
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.cacheActions {
+    display: flex;
+    justify-content: end;
+    margin-block-start: var(--space-control);
+}
+
+.dialogActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: var(--space-control);
+}
+
+@media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .header {
+        align-items: start;
+        flex-direction: column;
+    }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .cacheActions { justify-content: start; }
+}

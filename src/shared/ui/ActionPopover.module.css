@@ -1,0 +1,62 @@
+.wrapper {
+    position: relative;
+    min-width: 0;
+}
+
+.trigger {
+    min-height: var(--size-control);
+    anchor-name: var(--action-anchor);
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    font: inherit;
+}
+
+.trigger[aria-expanded="true"],
+.trigger:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.trigger:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.popover {
+    z-index: 10;
+    min-width: min(20rem, calc(100vw - 32px));
+    max-width: min(30rem, calc(100vw - 32px));
+    margin: auto;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-raised);
+    color: var(--color-text);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 35%);
+}
+
+.popover:popover-open {
+    display: grid;
+    gap: var(--space-control);
+}
+
+@supports (anchor-name: --action) {
+    .popover {
+        position-anchor: var(--action-anchor);
+        inset: auto;
+        top: anchor(bottom);
+        left: anchor(left);
+        margin: 6px 0;
+        position-try-fallbacks: flip-inline, flip-block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .popover {
+        scroll-behavior: auto;
+    }
+}

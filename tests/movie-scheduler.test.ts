@@ -1,20 +1,20 @@
 import assert from "node:assert/strict";
 import { after, afterEach, test } from "node:test";
 
-import type { MovieDecoderPullOptions } from "../src/movie-decoder-client.ts";
+import type { MovieDecoderPullOptions } from "../src/core/movies/movie-decoder-client.ts";
 import type {
     DecodedMovieFrame,
     DecoderEofResponse,
     DecoderFramesResponse,
     MovieDecoderStats,
-} from "../src/movie-decoder-protocol.ts";
-import type { MovieFrameRenderer } from "../src/movie-renderer.ts";
+} from "../src/core/movies/movie-decoder-protocol.ts";
+import type { MovieFrameRenderer } from "../src/core/movies/movie-renderer.ts";
 import {
     MovieFrameScheduler,
     type MovieFrameSource,
     type MoviePlaybackClock,
     type MovieSchedulerEvents,
-} from "../src/movie-scheduler.ts";
+} from "../src/core/movies/movie-scheduler.ts";
 
 type SourceResponse = DecoderFramesResponse | DecoderEofResponse;
 type QueuedResponse = SourceResponse | Promise<SourceResponse>;

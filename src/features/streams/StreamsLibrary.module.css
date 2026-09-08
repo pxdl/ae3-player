@@ -1,0 +1,128 @@
+.library {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-control);
+    color: var(--color-text);
+}
+
+.filters {
+    display: grid;
+    gap: var(--space-control);
+    padding: var(--space-section);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.sourceField {
+    display: grid;
+    gap: 4px;
+}
+
+.sourceField label,
+.summary {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.sourceField select {
+    min-height: var(--size-control);
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-page);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.sourceField select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.summary {
+    padding-inline: var(--space-section);
+    font-variant-numeric: tabular-nums;
+}
+
+.list {
+    display: grid;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+}
+
+.entryCopy {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+}
+
+.entryLabel,
+.canonicalPath,
+.section,
+.group {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.entryLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.canonicalPath {
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    font-size: 11px;
+    line-height: 1.25;
+}
+
+.section,
+.group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-accent);
+    letter-spacing: 0.04em;
+}
+
+.section {
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.group {
+    font-size: 12px;
+}
+
+.count,
+.duration {
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.entryCopy + .duration,
+.group + .duration {
+    margin-inline-start: auto;
+    padding-inline-start: 8px;
+}
+
+@media (max-width: 600px) {
+    .filters {
+        padding: 10px;
+    }
+
+    .list {
+        max-height: 45vh;
+    }
+
+    .entryLabel {
+        white-space: normal;
+    }
+}

@@ -1,0 +1,19 @@
+.inspector {
+    min-width: 0;
+    max-height: min(680px, calc(100vh - 210px));
+    overflow: auto;
+    padding: var(--space-section);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.note {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+    .inspector { max-height: none; }
+}

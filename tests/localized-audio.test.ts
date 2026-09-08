@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { SeStore } from "../src/se.ts";
-import { StreamStore, groupStreams } from "../src/streams.ts";
+import { SeStore } from "../src/core/audio/se.ts";
+import { StreamStore, groupStreams } from "../src/core/audio/streams.ts";
 import { BytesSource, Vfi, type OpfsCache } from "../src/vendor/extract/index.ts";
 
 const encoder = new TextEncoder();

@@ -1,0 +1,19 @@
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-control);
+}
+
+.actions button {
+    min-height: var(--size-control);
+    padding-inline: 11px;
+}
+
+@media (max-width: 600px) {
+    .actions {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

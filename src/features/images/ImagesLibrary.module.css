@@ -1,0 +1,210 @@
+.library {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    flex: 1;
+    flex-direction: column;
+}
+
+
+.resultCount {
+    flex: none;
+    min-height: 28px;
+    padding: 6px var(--space-section);
+    color: var(--color-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.list {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    margin: 0;
+    padding: 0 var(--space-control) var(--space-section);
+    overflow: auto;
+    list-style: none;
+    align-content: start;
+    overscroll-behavior: contain;
+}
+
+.grid {
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+    gap: var(--space-control);
+}
+
+.listView,
+.tree {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+}
+
+.row {
+    min-width: 0;
+    margin: 0;
+}
+
+.row button {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--size-row, 28px);
+    align-items: center;
+    gap: var(--space-control);
+    padding: 7px;
+    color: var(--color-text);
+    text-align: start;
+    background: var(--color-surface);
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    font: inherit;
+}
+
+.row button:hover {
+    border-color: var(--color-border);
+    background: var(--color-raised);
+}
+
+.row button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.selected button {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background: var(--color-raised);
+}
+
+.copy {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+}
+
+.copy strong,
+.copy small {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.copy strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.copy small {
+    color: var(--color-muted);
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.thumbnail {
+    width: 112px;
+    height: 84px;
+    flex: none;
+    object-fit: contain;
+    outline: 1px solid rgb(255 255 255 / 10%);
+    background: var(--color-page);
+}
+
+.grid .row button {
+    min-height: 142px;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.grid .copy { gap: 2px; }
+.grid .copy strong { font-size: 11px; }
+.grid .copy small { font-size: 10px; }
+
+.listView .row button { min-height: 40px; }
+.listView .copy { flex: 1 1 auto; }
+
+.meta {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: 8px;
+    color: var(--color-muted);
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: end;
+}
+
+.spacer {
+    grid-column: 1 / -1;
+    width: 1px;
+    pointer-events: none;
+}
+
+.folder {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.folder details {
+    min-width: 0;
+}
+
+.folder summary {
+    display: flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    list-style: none;
+}
+
+.folder summary::-webkit-details-marker { display: none; }
+.folder summary::before {
+    width: 7px;
+    height: 7px;
+    margin-inline: 2px 4px;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    content: "";
+    transform: rotate(-45deg);
+}
+.folder details[open] > summary::before { transform: rotate(45deg); }
+.folder summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+.folder summary span { min-width: 0; overflow-wrap: anywhere; }
+.folder summary small { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.treeChildren {
+    display: grid;
+    gap: 4px;
+    margin: 4px 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.more {
+    min-height: var(--size-row, 28px);
+    padding: 6px 8px;
+    color: var(--color-accent);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    font: inherit;
+}
+.more:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+    .library { height: 42vh; }
+    .resultCount { padding-inline: 12px; }
+    .list { padding-inline: 8px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+    .meta { display: none; }
+}

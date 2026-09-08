@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DiscReportStore } from "../src/disc-report.ts";
+import { DiscReportStore } from "../src/core/report/disc-report.ts";
 import { inspectVfiSupport } from "../src/vendor/extract/report.ts";
 import { BytesSource } from "../src/vendor/extract/source.ts";
 import type { OpfsCache } from "../src/vendor/extract/opfs.ts";

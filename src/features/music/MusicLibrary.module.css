@@ -1,0 +1,36 @@
+.list {
+    display: flex;
+    flex: 1;
+    min-block-size: 0;
+    flex-direction: column;
+    gap: 1px;
+    overflow: auto;
+    list-style: none;
+    padding-block: 0 6px;
+}
+
+.song {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.title {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+}
+
+.duration {
+    flex: none;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+    .list {
+        max-block-size: 45vh;
+    }
+}

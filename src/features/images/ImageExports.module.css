@@ -1,0 +1,28 @@
+.exports {
+    display: grid;
+    gap: var(--space-control);
+    padding: var(--space-section);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+}
+
+.exports h2 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.25;
+}
+
+.actions {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: var(--space-control);
+}
+
+.scope {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}

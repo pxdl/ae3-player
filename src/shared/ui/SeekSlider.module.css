@@ -1,0 +1,56 @@
+.slider {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+}
+
+.heading {
+    display: flex;
+    min-width: 0;
+    justify-content: space-between;
+    gap: var(--space-control);
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.heading label {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.heading output {
+    flex: none;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.track {
+    position: relative;
+    min-height: 24px;
+}
+
+.track input {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 24px;
+    margin: 0;
+    accent-color: var(--color-accent);
+}
+
+.shading {
+    position: absolute;
+    z-index: 0;
+    inset: 50% 0 auto;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-raised);
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+@media (max-width: 600px) {
+    .track input {
+        min-height: var(--size-control);
+    }
+}

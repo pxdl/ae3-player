@@ -1,0 +1,6 @@
+.libraries, .library { min-inline-size: 0; min-block-size: 0; block-size: 100%; }
+.panels, .panel { min-inline-size: 0; min-block-size: 100%; }
+.loading { padding: var(--space-section); color: var(--color-muted); }
+@media (max-width: 600px) {
+    .libraries, .library { block-size: auto; }
+}

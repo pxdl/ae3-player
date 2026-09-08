@@ -1,0 +1,3 @@
+.test { max-inline-size: 720px; margin-inline: auto; padding: var(--space-group); }
+.test h1 { font-size: 1.5rem; }
+.output { overflow-wrap: anywhere; line-height: 1.6; color: var(--color-muted); }

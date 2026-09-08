@@ -1,0 +1,57 @@
+.item {
+    min-width: 0;
+    list-style: none;
+}
+
+.item button {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--size-row);
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border: 0;
+    border-inline-start: 2px solid transparent;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+    font: inherit;
+    line-height: 1.3;
+    text-align: start;
+}
+
+.item button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-raised) 60%, transparent);
+    color: var(--color-text);
+}
+
+.item.highlighted button {
+    border-inline-start-color: var(--color-accent);
+    background: var(--color-raised);
+    color: var(--color-text);
+}
+
+.item.playing button {
+    border-inline-start-color: var(--color-success);
+    color: var(--color-success);
+}
+
+.item.playing button::before {
+    flex: none;
+    color: var(--color-success);
+    content: "▸";
+}
+
+.item.disabled button,
+.item button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.content {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: break-word;
+}
+

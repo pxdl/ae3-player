@@ -5,12 +5,12 @@ import {
     MovieDecoderCancelledError,
     MovieDecoderClient,
     MovieDecoderWorkerError,
-} from "../src/movie-decoder-client.ts";
+} from "../src/core/movies/movie-decoder-client.ts";
 import type {
     DecoderReadyResponse,
     MovieDecoderRequest,
     MovieDecoderResponse,
-} from "../src/movie-decoder-protocol.ts";
+} from "../src/core/movies/movie-decoder-protocol.ts";
 
 class FakeWorker {
     static instances: FakeWorker[] = [];

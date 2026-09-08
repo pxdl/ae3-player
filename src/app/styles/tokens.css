@@ -1,0 +1,26 @@
+:root {
+    --color-page: #101116;
+    --color-surface: #181a21;
+    --color-raised: #343a4a;
+    --color-border: #343a4a;
+    --color-text: #d6dae4;
+    --color-muted: #a1a8b8;
+    --color-accent: #ffc440;
+    --color-success: #6edc82;
+    --color-danger: #f05a50;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --space-control: 8px;
+    --space-section: 16px;
+    --space-group: 24px;
+    --radius-control: 3px;
+    --size-control: 40px;
+    --size-row: 28px;
+    --side-width: 252px;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+    :root {
+        --size-control: 44px;
+        --size-row: 44px;
+    }
+}

@@ -1,0 +1,31 @@
+.inspector {
+    min-width: 0;
+    overflow: auto;
+    padding: var(--space-section);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.inspector section + section {
+    margin-block-start: var(--space-group);
+}
+
+.inspector :global(dl) {
+    margin: 0;
+}
+
+.inspector :global(dt) {
+    color: var(--color-muted);
+}
+
+.inspector :global(dd) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+@media (max-width: 900px) {
+    .inspector {
+        max-height: 300px;
+    }
+}

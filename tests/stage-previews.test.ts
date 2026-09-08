@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { isStagePreviewDecoderResponse } from "../src/stage-preview-decoder-protocol.ts";
+import { isStagePreviewDecoderResponse } from "../src/core/stage-previews/stage-preview-decoder-protocol.ts";
 import {
     parseStagePreviewArchive,
     StagePreviewStore,
-} from "../src/stage-previews.ts";
+} from "../src/core/stage-previews/stage-previews.ts";
 import {
     inspectIpc,
     ipcToIpum,

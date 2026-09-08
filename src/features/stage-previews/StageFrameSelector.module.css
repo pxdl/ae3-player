@@ -1,0 +1,24 @@
+.selector {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(40px, 1fr));
+    gap: var(--space-control);
+}
+
+.selector button {
+    min-width: 0;
+    min-height: var(--size-control);
+    padding-inline: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.selector button[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-page);
+}
+
+@media (max-width: 600px) {
+    .selector {
+        grid-template-columns: repeat(4, minmax(40px, 1fr));
+    }
+}

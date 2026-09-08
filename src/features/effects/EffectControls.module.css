@@ -1,0 +1,105 @@
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-control);
+    padding: 12px 18px 14px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.transportHead {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+}
+
+.play {
+    min-width: 46px;
+    min-height: 46px;
+    padding: 0;
+}
+
+.title {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.title strong,
+.title span {
+    overflow-wrap: anywhere;
+}
+
+.title strong {
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.title span,
+.time,
+.event,
+.source {
+    color: var(--color-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.time {
+    white-space: nowrap;
+}
+
+.dials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-control);
+}
+
+.dials button {
+    min-height: var(--size-control, 40px);
+}
+
+.event,
+.source,
+.error,
+.warning {
+    margin: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.event {
+    color: var(--color-text);
+}
+
+.source {
+    max-width: 80ch;
+}
+
+.error {
+    color: var(--color-danger);
+}
+
+.warning {
+    color: var(--color-accent);
+}
+
+@media (max-width: 600px) {
+    .controls {
+        padding-inline: 10px;
+    }
+
+    .transportHead {
+        grid-template-columns: 46px minmax(0, 1fr);
+    }
+
+    .time {
+        grid-column: 2;
+    }
+
+    .dials button {
+        min-height: 44px;
+    }
+}

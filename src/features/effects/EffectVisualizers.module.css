@@ -1,0 +1,78 @@
+.visualizers {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--space-control);
+    padding: 0 18px 18px;
+}
+
+.roll {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.panel {
+    min-width: 0;
+}
+
+.panel h3 {
+    margin: 0 2px 4px;
+    color: var(--color-muted);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.panel h3 span {
+    margin-inline-start: 8px;
+    color: var(--color-muted);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.panel canvas {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+}
+
+.panel canvas[aria-label="Live effect voice pool"] {
+    height: 68px;
+}
+
+.panel canvas[aria-label="Rolling live effect waveform"] {
+    height: 112px;
+}
+
+.panel canvas[aria-label="Live effect source loops"] {
+    height: 54px;
+}
+
+.events {
+    height: 250px;
+    cursor: crosshair;
+}
+
+@media (max-width: 600px) {
+    .visualizers {
+        padding-inline: 10px;
+    }
+
+    .panel h3 span {
+        display: block;
+        margin-inline-start: 0;
+    }
+
+    .events {
+        height: 220px;
+    }
+}

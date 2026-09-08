@@ -1,0 +1,17 @@
+.panel {
+    display: flex;
+    min-block-size: 0;
+    flex: 1;
+    flex-direction: column;
+    overflow: auto;
+    background: var(--color-page);
+}
+
+.title {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

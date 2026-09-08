@@ -10,9 +10,9 @@ import {
     imageTreePath,
     ImageStore,
     type ImageCatalog,
-} from "../src/images.ts";
-import { storeZip, storeZipBlob } from "../src/zip.ts";
-import { fingerprintBytes } from "../src/content-identity.ts";
+} from "../src/core/images/images.ts";
+import { storeZip, storeZipBlob } from "../src/core/export/zip.ts";
+import { fingerprintBytes } from "../src/core/disc/content-identity.ts";
 import { scanImageTextures } from "../src/vendor/extract/images.ts";
 import type { OpfsCache } from "../src/vendor/extract/opfs.ts";
 import type { Vfi, VfiEntry } from "../src/vendor/extract/vfi.ts";

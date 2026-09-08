@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { formatMovieBytes } from "../src/movie-presentation.ts";
+import { formatMovieBytes } from "../src/core/movies/movie-presentation.ts";
 
 
 test("movie byte labels use binary unit thresholds", () => {

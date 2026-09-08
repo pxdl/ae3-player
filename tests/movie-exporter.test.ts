@@ -25,8 +25,8 @@ import {
     normalizeAacMetadata,
     packetizeMpeg2Video,
     snapEncodedAudioPacket,
-} from "../src/movie-exporter.ts";
-import type { DecodedMovieFrame } from "../src/movie-decoder-protocol.ts";
+} from "../src/core/movies/movie-exporter.ts";
+import type { DecodedMovieFrame } from "../src/core/movies/movie-decoder-protocol.ts";
 
 class FakeVideoFrame {
     static lastInit: (VideoFrameBufferInit & { transfer?: ArrayBuffer[] }) | null = null;

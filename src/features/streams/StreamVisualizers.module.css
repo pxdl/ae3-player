@@ -1,0 +1,55 @@
+.visualizers {
+    display: grid;
+    min-height: 0;
+    grid-template-rows: minmax(120px, 35%) minmax(120px, 1fr);
+    gap: var(--space-control);
+    padding: 0 var(--space-section) var(--space-section);
+}
+
+.figure {
+    display: grid;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 4px;
+    margin: 0;
+}
+
+.figure figcaption {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.figure canvas {
+    display: block;
+    width: 100%;
+    min-height: 80px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-page);
+    cursor: crosshair;
+}
+
+.wave {
+    height: 160px;
+}
+
+.spec {
+    height: 240px;
+}
+
+@media (max-width: 900px) {
+    .visualizers {
+        grid-template-rows: minmax(100px, 1fr) minmax(100px, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .visualizers {
+        padding-inline: 10px;
+    }
+
+    .wave,
+    .spec {
+        height: 150px;
+    }
+}

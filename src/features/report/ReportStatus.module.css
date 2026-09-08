@@ -1,0 +1,7 @@
+.status {
+    min-width: 0;
+}
+.alert {
+    color: var(--color-danger);
+    overflow-wrap: anywhere;
+}

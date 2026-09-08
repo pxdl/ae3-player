@@ -1,0 +1,30 @@
+.resizer {
+    position: relative;
+    z-index: 4;
+    width: 9px;
+    flex: none;
+    cursor: col-resize;
+    touch-action: none;
+}
+
+.resizer::after {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 4px;
+    width: 1px;
+    background: var(--color-border);
+    content: "";
+}
+
+.resizer:hover::after,
+.resizer:focus-visible::after,
+.resizer[data-resizing="true"]::after {
+    width: 2px;
+    background: var(--color-accent);
+}
+
+@media (max-width: 600px) {
+    .resizer {
+        display: none;
+    }
+}

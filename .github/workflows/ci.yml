@@ -13,5 +13,8 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run typecheck:ui
+      - run: npm run lint
       - run: npm test
+      - run: npm run test:ui
       - run: npm run build

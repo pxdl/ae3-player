@@ -112,7 +112,7 @@ Additional checks:
 
 ## Development
 
-Use Node.js 20.19 or newer and npm. CI runs on Node.js 24.
+Use Node.js 24 and npm. CI runs the same Node.js version.
 
 ```sh
 npm ci
@@ -123,7 +123,10 @@ Run the project checks with:
 
 ```sh
 npm run typecheck
+npm run typecheck:ui
+npm run lint
 npm test
+npm run test:ui
 npm run build
 ```
 
@@ -138,17 +141,29 @@ The data path is:
 ISO -> ISO9660 -> DATA.BIN -> VFI/PCK -> format decoders -> OPFS
 ```
 
-The UI is written in TypeScript without a UI framework. Three.js renders 3D
-assets. Movie and stage-preview decoding use a custom libav.js/FFmpeg
-WebAssembly build, while Mediabunny provides the media container export path.
+The interface uses React 19 and TypeScript. Per-feature providers own UI state;
+framework-independent services own media resources and cached snapshots.
+Clocks update small control components, while canvases render imperatively.
+Three.js and its controls load with the 3D panel. Movie and stage-preview
+decoding use a custom libav.js/FFmpeg WebAssembly build, while Mediabunny provides
+the media container export path.
 
 | Path | Role |
 | --- | --- |
-| `src/` | Application state, UI, workers, media pipelines, renderers, and cache stores |
+| `src/app/` | React bootstrap, disc-session runtime, shell, diagnostics, and PWA lifecycle |
+| `src/features/` | Providers, controls, libraries, and resource bindings for the eight asset tabs |
+| `src/core/` | Framework-independent disc/cache services, media pipelines, renderers, and workers |
+| `src/shared/` | Domain-independent UI components, hooks, and small utilities |
 | `src/vendor/extract/` | Vendored `@ae3/extract` TypeScript source |
 | `public/synth/` | The WebAssembly synth binding plus AudioWorklet and export-worker modules, served without bundling |
 | `public/libav/`, `vendor/libav/` | Deployed MPEG-2/IPU decoder and its reproducible source build |
-| `tests/` | Node test suite for parsers, scheduling, presentation, and export behavior |
+| `tests/` | Node tests for parsers, scheduling, presentation, exports, and disc-session lifecycle |
+| `tests/ui/` | Vitest and Testing Library regressions for React interactions and resource ownership |
+
+Oxlint checks React hooks and dependency boundaries. Core services do not import
+React, UI hooks, or CSS; features do not import sibling features. `src/main.tsx`
+is the sole application entry. The retired Monkey TV route is not a separate UI;
+`?viewer` opens the same Asset Lab.
 
 ## Updating ae3-sdk
 

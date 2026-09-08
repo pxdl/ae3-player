@@ -1,0 +1,131 @@
+.controls {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    gap: var(--space-control);
+    padding: var(--space-section) var(--space-section) 0;
+}
+
+.transportRow {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--space-control);
+}
+
+.play {
+    flex: none;
+    inline-size: 46px;
+    block-size: 46px;
+    border-radius: 50%;
+    padding: 0;
+}
+
+.now {
+    display: flex;
+    min-inline-size: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.songName {
+    overflow-wrap: break-word;
+    font-size: 19px;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+}
+
+.time {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+}
+
+.bpm,
+.loops {
+    margin-inline-start: 6px;
+}
+
+.loops {
+    color: var(--color-success);
+}
+
+.dials {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.dial {
+    min-block-size: var(--size-row, 28px);
+    padding: 5px 9px;
+    color: var(--color-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.dial[aria-pressed="true"] {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.progressFill,
+.loopShade {
+    position: absolute;
+    inset-block: 0;
+    pointer-events: none;
+}
+
+.progressFill {
+    inset-inline-start: 0;
+    background: var(--color-border);
+}
+
+.loopShade {
+    z-index: 1;
+    background: rgb(255 196 64 / 12%);
+    border-inline: 1px solid rgb(255 196 64 / 50%);
+}
+
+.stats {
+    min-block-size: 1.3em;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
+}
+
+.clip {
+    color: var(--color-danger);
+}
+
+@media (max-width: 900px) {
+    .transportRow {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .now {
+        min-inline-size: calc(100% - 54px);
+    }
+
+    .dials {
+        inline-size: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .controls {
+        padding-inline: 10px;
+    }
+
+    .dial {
+        min-block-size: 40px;
+        font-size: 13px;
+    }
+}

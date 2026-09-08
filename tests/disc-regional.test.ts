@@ -10,42 +10,29 @@ import {
     openIso,
     resumeSession,
     type DiscSession,
-} from "../src/disc.ts";
+} from "../src/core/disc/disc.ts";
 import {
     assertAttachedDiscIdentity,
     assertCacheSourceIdentity,
-} from "../src/disc-identity.ts";
-import { ImageStore, type ImageCatalog } from "../src/images.ts";
-import { fingerprintBytes } from "../src/content-identity.ts";
-import { Exporter } from "../src/export.ts";
-import {
-    DiscOpenCoordinator,
-    SerializedDiscCleanup,
-    type DiscOpenTicket,
-} from "../src/disc-open.ts";
-import { MovieController } from "../src/movie-controller.ts";
+} from "../src/core/disc/disc-identity.ts";
+import { ImageStore, type ImageCatalog } from "../src/core/images/images.ts";
+import { fingerprintBytes } from "../src/core/disc/content-identity.ts";
+import { Exporter } from "../src/core/export/export.ts";
+import { DiscSessionController } from "../src/core/disc/disc-session-controller.ts";
+import { MovieController } from "../src/core/movies/movie-controller.ts";
 import {
     MovieStore,
     scanMovieCatalog,
     type MovieCatalog,
-} from "../src/movies.ts";
-import { SeInspector, SeStore } from "../src/se.ts";
-import { StreamDecoder, StreamPlayer } from "../src/streams.ts";
+} from "../src/core/movies/movies.ts";
+import { SeInspector, SeStore } from "../src/core/audio/se.ts";
+import { StreamDecoder, StreamPlayer } from "../src/core/audio/streams.ts";
 import { Vfi } from "../src/vendor/extract/vfi.ts";
 import {
     OpfsCache,
     type ImageTexture,
     type VfiEntry,
 } from "../src/vendor/extract/index.ts";
-async function commitDiscWhenCurrent<T>(
-    coordinator: DiscOpenCoordinator,
-    ticket: DiscOpenTicket,
-    pending: Promise<T>,
-    commit: (value: T) => void,
-): Promise<void> {
-    const value = await pending;
-    if (coordinator.isCurrent(ticket)) commit(value);
-}
 
 
 const encoder = new TextEncoder();
@@ -672,6 +659,42 @@ test("nested demo archives expose only complete cues and resume their source aud
     } finally { restore(); }
 });
 
+test("fresh opens ignore optional viewer artwork and old manifests retain valid BGM", async context => {
+    const fixture = openingDiscFixture();
+    for (const [index, path] of [
+        "debug/demo/cinema/ci_studio/ui.pck.sz",
+        "debug/demo/etc/title/ui_title.pck.sz",
+        "debug/demo/etc/phone/ui_phone.pck.sz",
+    ].entries()) {
+        fixture.vfi.entries.push({
+            entryOff: 512 + index * 32, entrySize: 32, parentOff: 0,
+            sector: 50 + index, size: 1,
+            name: path.slice(path.lastIndexOf("/") + 1), path,
+        });
+    }
+    context.mock.method(Vfi, "open", async () => fixture.vfi);
+    const files = new Map<string, Uint8Array>();
+    const restore = installOpeningCache(context, files);
+    try {
+        const opened = await openIso(fixture.file, () => {});
+        assert.deepEqual((await opened.songAssets(opened.songs[0]!)).mid,
+            Uint8Array.of(7, 8, 9));
+        const meta = JSON.parse(new TextDecoder().decode(files.get("meta.json")!));
+        const artwork = Uint8Array.of(42);
+        files.set("viewer/ui_title.pck.sz", artwork);
+        meta.assets.push({
+            name: "viewer/ui_title.pck.sz",
+            ...await fingerprintBytes(artwork),
+        });
+        files.set("meta.json", encoder.encode(JSON.stringify(meta)));
+        const resumed = await resumeSession();
+        assert.ok(resumed);
+        assert.deepEqual((await resumed.songAssets(resumed.songs[0]!)).hd,
+            Uint8Array.of(1, 2, 3));
+        assert.deepEqual(await resumed.read("viewer/ui_title.pck.sz"), artwork);
+    } finally { restore(); }
+});
+
 test("blank ISO volume labels remain resumable", async context => {
     const fixture = openingDiscFixture("");
     context.mock.method(Vfi, "open", async () => fixture.vfi);
@@ -817,72 +840,124 @@ test("movie catalog loading is deferred until FMV tab activation", async () => {
     }
 });
 
-test("explicit open wins when delayed resume resolves first", async () => {
-    const coordinator = new DiscOpenCoordinator();
-    let active: string | null = null;
-    const resume = Promise.withResolvers<string>();
-    const explicit = Promise.withResolvers<string>();
-    const resumeTicket = coordinator.begin();
-    const resumeCommit = commitDiscWhenCurrent(
-        coordinator, resumeTicket, resume.promise, value => { active = value; });
-
-    const explicitTicket = coordinator.begin();
-    active = null;
-    const explicitCommit = commitDiscWhenCurrent(
-        coordinator, explicitTicket, explicit.promise, value => { active = value; });
-    resume.resolve("resumed");
-    await resumeCommit;
-    assert.equal(active, null);
-    explicit.resolve("explicit");
-    await explicitCommit;
-    assert.equal(active, "explicit");
-});
-
-test("delayed resume cannot overwrite an explicit open that resolves first", async () => {
-    const coordinator = new DiscOpenCoordinator();
-    let active: string | null = null;
-    const resume = Promise.withResolvers<string>();
-    const explicit = Promise.withResolvers<string>();
-    const resumeTicket = coordinator.begin();
-    const resumeCommit = commitDiscWhenCurrent(
-        coordinator, resumeTicket, resume.promise, value => { active = value; });
-
-    const explicitTicket = coordinator.begin();
-    active = null;
-    const explicitCommit = commitDiscWhenCurrent(
-        coordinator, explicitTicket, explicit.promise, value => { active = value; });
-    explicit.resolve("explicit");
-    await explicitCommit;
-    assert.equal(active, "explicit");
-    resume.resolve("resumed");
-    await resumeCommit;
-    assert.equal(active, "explicit");
-});
-
-test("superseding open waits for prior disc cleanup before parsing", async () => {
-    const coordinator = new DiscOpenCoordinator();
-    const cleanup = new SerializedDiscCleanup();
-    const firstClose = Promise.withResolvers<void>();
-    const events: string[] = [];
-
-    async function open(name: string, close: Promise<void>): Promise<void> {
-        const ticket = coordinator.begin();
-        await cleanup.run(async () => {
-            events.push(`reset:${name}`);
-            await close;
-        });
-        if (coordinator.isCurrent(ticket)) events.push(`parse:${name}`);
+test("session replacement rejects a late startup resume and preserves current metadata", async context => {
+    const fixture = openingDiscFixture();
+    context.mock.method(Vfi, "open", async () => fixture.vfi);
+    const restoreCache = installOpeningCache(context, new Map());
+    const resume = Promise.withResolvers<DiscSession | null>();
+    const connected: DiscSession[] = [];
+    const controller = new DiscSessionController({
+        async resetResources() {},
+        async connectSession(session, isCurrent) {
+            if (isCurrent()) connected.push(session);
+        },
+    }, { restore: () => resume.promise });
+    try {
+        const restoring = controller.start();
+        assert.equal(controller.start(), restoring);
+        await waitForImmediate();
+        await controller.open(fixture.file);
+        const current = controller.getSnapshot().session;
+        assert.ok(current);
+        resume.resolve({ ...current, serial: "OLD_DISC" });
+        await restoring;
+        assert.equal(controller.getSnapshot().session, current);
+        assert.deepEqual(connected, [current]);
+        assert.deepEqual((await current.songAssets(current.songs[0]!)).bd,
+            Uint8Array.of(4, 5, 6));
+    } finally {
+        resume.resolve(null);
+        await controller.dispose();
+        restoreCache();
     }
+});
 
-    const first = open("first", firstClose.promise);
-    await waitForImmediate();
-    const second = open("second", Promise.resolve());
-    await waitForImmediate();
-    assert.deepEqual(events, ["reset:first"]);
+test("session teardown failure settles the queue and a later ISO can open", async context => {
+    const fixture = openingDiscFixture();
+    context.mock.method(Vfi, "open", async () => fixture.vfi);
+    context.mock.method(console, "error", () => {});
+    const restoreCache = installOpeningCache(context, new Map());
+    let fail = true;
+    const controller = new DiscSessionController({
+        async resetResources() {
+            if (fail) {
+                fail = false;
+                throw new Error("resource close failed");
+            }
+        },
+        async connectSession() {},
+    });
+    try {
+        await controller.open(fixture.file);
+        assert.equal(controller.getSnapshot().failedOperation, "open");
+        await controller.open(fixture.file);
+        assert.equal(controller.getSnapshot().phase, "ready");
+        assert.equal(controller.getSnapshot().session?.songs[0]?.name, "available");
+    } finally {
+        await controller.dispose();
+        restoreCache();
+    }
+});
 
-    firstClose.resolve();
-    await Promise.all([first, second]);
-    assert.deepEqual(events, ["reset:first", "reset:second", "parse:second"]);
+test("session clear serializes cache deletion before a replacement and never reloads it", async context => {
+    const fixture = openingDiscFixture();
+    context.mock.method(Vfi, "open", async () => fixture.vfi);
+    const restoreCache = installOpeningCache(context, new Map());
+    const forgetting = Promise.withResolvers<void>();
+    let reloads = 0;
+    const controller = new DiscSessionController({
+        async resetResources() {},
+        async connectSession() {},
+    }, { reload() { reloads++; } });
+    try {
+        await controller.open(fixture.file);
+        const old = controller.getSnapshot().session!;
+        context.mock.method(old, "forget", () => forgetting.promise);
+        const clearing = controller.clear();
+        await waitForImmediate();
+        const opening = controller.open(fixture.file);
+        await waitForImmediate();
+        assert.equal(controller.getSnapshot().session, null);
+        forgetting.resolve();
+        await Promise.all([clearing, opening]);
+        assert.equal(controller.getSnapshot().phase, "ready");
+        assert.notEqual(controller.getSnapshot().session, old);
+        assert.equal(reloads, 0);
+    } finally {
+        forgetting.resolve();
+        await controller.dispose();
+        restoreCache();
+    }
+});
+
+test("failed clear remains retryable without a live session", async context => {
+    const fixture = openingDiscFixture();
+    context.mock.method(Vfi, "open", async () => fixture.vfi);
+    context.mock.method(console, "error", () => {});
+    const restoreCache = installOpeningCache(context, new Map());
+    let attempts = 0;
+    let reloads = 0;
+    const controller = new DiscSessionController({
+        async resetResources() {},
+        async connectSession() {},
+    }, { reload() { reloads++; } });
+    try {
+        await controller.open(fixture.file);
+        context.mock.method(controller.getSnapshot().session!, "forget", async () => {
+            if (++attempts === 1) throw new Error("cache deletion denied");
+        });
+        await controller.clear();
+        assert.equal(controller.getSnapshot().failedOperation, "clear");
+        assert.equal(controller.getSnapshot().session, null);
+        assert.equal(reloads, 0);
+        await controller.clear();
+        assert.equal(controller.getSnapshot().phase, "empty");
+        assert.equal(attempts, 2);
+        assert.equal(reloads, 1);
+    } finally {
+        await controller.dispose();
+        restoreCache();
+    }
 });
 
 test("new disc movie preparation is not blocked by an aborted prior task", async () => {

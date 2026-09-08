@@ -1,0 +1,51 @@
+.content {
+    display: grid;
+    gap: 16px;
+    max-width: 74ch;
+}
+
+.content section {
+    display: grid;
+    gap: 6px;
+}
+
+.content h3 {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.content h3 small {
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.content p {
+    margin: 0;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.content code {
+    color: var(--color-accent);
+    font-family: inherit;
+}
+
+.note {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-block-start: 8px;
+    border-block-start: 1px solid var(--color-border);
+}

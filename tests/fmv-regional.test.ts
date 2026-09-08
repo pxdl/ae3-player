@@ -6,9 +6,9 @@ import {
     subtitlesToSrt, subtitlesToVtt,
 } from "../src/vendor/extract/fmv.ts";
 import type { OpfsCache, Vfi, VfiEntry } from "../src/vendor/extract/index.ts";
-import { MovieStore } from "../src/movies.ts";
-import { movieOutputFrameDuration } from "../src/movie-decoder-protocol.ts";
-import { movieSourceComplete } from "../src/movie-presentation.ts";
+import { MovieStore } from "../src/core/movies/movies.ts";
+import { movieOutputFrameDuration } from "../src/core/movies/movie-decoder-protocol.ts";
+import { movieSourceComplete } from "../src/core/movies/movie-presentation.ts";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();

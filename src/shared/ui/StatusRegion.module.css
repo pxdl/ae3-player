@@ -1,0 +1,48 @@
+.region {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.polite {
+    min-height: 1.3em;
+    color: var(--color-accent);
+    overflow-wrap: break-word;
+}
+
+.polite[data-kind="warning"] {
+    color: var(--color-accent);
+}
+
+.polite[data-kind="error"] {
+    color: var(--color-danger);
+}
+
+.progressGroup {
+    display: grid;
+    gap: 4px;
+}
+
+.progressLabel {
+    color: var(--color-muted);
+    font-size: 12px;
+    overflow-wrap: break-word;
+}
+
+.progress {
+    width: 100%;
+    height: 6px;
+    accent-color: var(--color-accent);
+}
+
+.alert,
+.action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-control);
+}
+
+.alert {
+    color: var(--color-danger);
+}

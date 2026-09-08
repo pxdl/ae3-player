@@ -1,0 +1,51 @@
+.exports {
+    display: grid;
+    gap: var(--space-control);
+    padding: 0 var(--space-section) var(--space-section);
+}
+
+.heading {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-control);
+}
+
+.heading h2 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+.status,
+.note {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-control);
+}
+
+.actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.note {
+    margin: 0;
+    max-width: 70ch;
+    line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+    .exports {
+        padding-inline: 10px;
+    }
+
+    .actions button {
+        flex: 1 1 11rem;
+    }
+}

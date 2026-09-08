@@ -1,0 +1,40 @@
+.stage {
+    display: flex;
+    min-block-size: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    margin: var(--space-control) var(--space-section) 0;
+}
+
+.stage canvas {
+    display: block;
+    inline-size: 100%;
+    border-radius: var(--radius-control);
+    background: var(--color-page);
+}
+
+.roll {
+    min-block-size: 80px;
+    flex: 1;
+}
+
+.slots {
+    block-size: 42px;
+    flex: none;
+}
+
+.wave {
+    block-size: 160px;
+    flex: none;
+}
+
+@media (max-width: 600px) {
+    .stage {
+        margin-inline: 10px;
+    }
+
+    .wave {
+        block-size: 128px;
+    }
+}
